@@ -14,7 +14,6 @@ def main():
     list_of_weeks = dbf.return_resolutions_list(cursor, connection)
     todays_date = datetime(2027, 1, 4)
 
-    # Pass cursor and connection into create_gui
     create_gui(root, todays_date, list_of_weeks, cursor, connection)
 
     cursor.close()
@@ -29,7 +28,6 @@ def create_gui(root, todays_date, list_of_weeks, cursor, connection):
 
     gui.create_lables(root, todays_date_iso_format, week_number)
 
-    # If the year has started, grab the current week's row from the list
     if isinstance(week_number, int):
         current_week_row = list_of_weeks[week_number - 1]
         start_of_week = current_week_row[0]
@@ -42,21 +40,34 @@ def create_gui(root, todays_date, list_of_weeks, cursor, connection):
             )
             print(f"Updated {start_of_week}: {column_name} -> {new_value}")
 
-        # Keep a reference to the returned IntVars
         checkbox_vars = gui.create_check_boxes(
             root, social_val, research_val, handle_checkbox_toggle
         )
 
+    def handle_start_book(title):
+        dbf.add_book(cursor, connection, title, todays_date_iso_format)
+        print(f"Started book: {title} on {todays_date_iso_format}")
+
+    def handle_finish_book(title):
+        dbf.finish_book(cursor, connection, title, todays_date_iso_format)
+        print(f"Finished book: {title} on {todays_date_iso_format}")
+
     def handle_books_btn_press():
         list_of_books = dbf.return_books_list(cursor, connection)
-        ongoing_book = False
+        ongoing_book_title = None
 
         for book in list_of_books:
-            if book[2] == None:
-                ongoing_book = True
+            if book[2] is None:
+                ongoing_book_title = book[0]
+                break
 
-        if ongoing_book == True:
-            gui.create_resolution_window_buttons(root, )
+        if ongoing_book_title is not None:
+            gui.create_end_book_window(root, ongoing_book_title, handle_finish_book)
+        else:
+            gui.create_start_book_window(root, handle_start_book)
+
+    # Actually draw the button on the main window and wire it up
+    gui.create_resolution_window_buttons(root, handle_books_btn_press)
 
     root.mainloop()
 
@@ -71,7 +82,7 @@ def find_week_number(list_of_weeks, todays_date):
             return week_number_count
         else:
             return "Not started yet"
-    return week_number_count # Handles the final week of the year
+    return week_number_count
 
 if __name__ == '__main__':
     main()

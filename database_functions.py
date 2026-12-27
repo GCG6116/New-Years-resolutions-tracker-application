@@ -7,9 +7,9 @@ def database_setup(NAME):
         print("Database connected successfully")
         cursor = connection.cursor()
 
-        # when run for the first time
-        # delete_tables(cursor, connection)
-        # setup_resolutions_table(cursor, connection)
+        # Run this once after deleting the old resolutions.db
+        #delete_tables(cursor, connection)
+        #setup_resolutions_table(cursor, connection)
 
         return connection, cursor
 
@@ -63,7 +63,6 @@ def return_resolutions_list(cursor, connection):
     return cursor.fetchall()
 
 def update_resolution(cursor, connection, start_of_week, column_name, value):
-    # Safety check so only valid columns can be updated
     if column_name not in ("social_res", "research_res"):
         raise ValueError("Invalid column name")
 
@@ -73,5 +72,18 @@ def update_resolution(cursor, connection, start_of_week, column_name, value):
 
 def return_books_list(cursor, connection):
     cursor.execute("SELECT * FROM books")
-    connection.commit()
     return cursor.fetchall()
+
+def add_book(cursor, connection, title, start_date):
+    cursor.execute(
+        "INSERT INTO books (Title, start_date, end_date) VALUES (?, ?, ?)",
+        (title, start_date, None)
+    )
+    connection.commit()
+
+def finish_book(cursor, connection, title, end_date):
+    cursor.execute(
+        "UPDATE books SET end_date = ? WHERE Title = ?",
+        (end_date, title)
+    )
+    connection.commit()
