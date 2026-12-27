@@ -1,28 +1,15 @@
 import sqlite3
 import datetime
 
-def database_setup(connection, cursor, NAME):
-    
-        try:
-            
-            connection = sqlite3.connect(NAME)
-            print("Database connected successfully")
-    
-            cursor = connection.cursor()
-    
-    
-        except sqlite3.Error as error:
-            print("Database error:", error)
-    
-        finally:
-    
-            if cursor is not None:
-                cursor.close()
-    
-    
-            if connection is not None:
-                connection.close()
-                print("Database connection closed")
+def database_setup(NAME):
+    try:
+        connection = sqlite3.connect(NAME)
+        print("Database connected successfully")
+        cursor = connection.cursor()
+        return connection, cursor
+    except sqlite3.Error as error:
+        print("Database error:", error)
+        return None, None
 
 def create_table(cursor, connection):
     cursor.execute("""
@@ -55,3 +42,8 @@ def setup_resolutions_table(cursor, connection):
 def delete_resolutions_table(cursor, connection):
     cursor.execute("DROP TABLE IF EXISTS resolutions")
     connection.commit()
+
+def return_list_of_rows(cursor, connection):
+    cursor.execute("SELECT * FROM resolutions")
+    connection.commit()
+    return cursor.fetchall()
