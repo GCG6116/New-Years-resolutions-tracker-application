@@ -3,18 +3,8 @@ import datetime
 import tkinter
 
 def main():
-    # create root window
-    root = tkinter.Tk()
 
-    # root window title and dimension
-    root.title("Welcome to GeekForGeeks")
-    # Set geometry (widthxheight)
-    root.geometry('350x200')
-
-    # all widgets will be here
-    # Execute Tkinter
-    root.mainloop()
-
+    # setup for sqlite3 in python
     connection = None
     cursor = None
     DATABASE_NAME = "resolutions.db"
@@ -26,9 +16,11 @@ def main():
 
         cursor = connection.cursor()
         # for testing creation
-        delete_resolutions_table(cursor, connection)
+        #delete_resolutions_table(cursor, connection)
+        #setup_resolutions_table(cursor, connection)
 
-        setup_resolutions_table(cursor, connection)
+        # for testing tkinter
+        gui_creation()
 
     except sqlite3.Error as error:
         print("Database error:", error)
@@ -42,6 +34,40 @@ def main():
         if connection is not None:
             connection.close()
             print("Database connection closed")
+
+def gui_creation():
+    # create root window
+    root = tkinter.Tk()
+
+    create_window(root)
+
+    creates_button(root)
+
+    # Execute Tkinter
+    root.mainloop()
+
+def create_window(root):
+    # root window title and dimension
+    root.title("Welcome to GeekForGeeks")
+    # Set geometry (widthxheight)
+    root.geometry('350x200')
+
+def creates_button(root):
+    # adding a label to the root window
+    lbl = tkinter.Label(root, text = "Are you a Geek?")
+    lbl.grid()
+
+    # function to display text when
+    # button is clicked
+    def clicked():
+        lbl.configure(text = "I just got clicked")
+
+    # button widget with red color text
+    # inside
+    btn = tkinter.Button(root, text = "Click me" ,
+                fg = "red", command=clicked)
+    # set Button grid
+    btn.grid(column=1, row=0)
 
 def create_table(cursor, connection):
     cursor.execute("""
