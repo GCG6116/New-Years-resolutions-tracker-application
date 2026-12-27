@@ -1,12 +1,10 @@
 import tkinter as tk
 from datetime import datetime
 import database_functions
-import  gui
+import gui
 
 def main():
     DATABASE_NAME = "resolutions.db"
-
-    # create tkinter root window
     root = tk.Tk()
     
     connection, cursor = database_functions.database_setup(DATABASE_NAME)
@@ -14,29 +12,41 @@ def main():
         return
 
     list_of_weeks = database_functions.return_list_of_rows(cursor, connection)
-    todays_date = datetime.now()
     todays_date = datetime(2027, 1, 4)
 
-    create_gui(root, todays_date, list_of_weeks)
+    # Pass cursor and connection into create_gui
+    create_gui(root, todays_date, list_of_weeks, cursor, connection)
 
-    # Close the database cleanly when the window closes
     cursor.close()
     connection.close()
     print("Database connection closed")
 
-def create_gui(root, todays_date, list_of_weeks):
+def create_gui(root, todays_date, list_of_weeks, cursor, connection):
     gui.create_window(root)
 
-    todays_date_iso_format =  todays_date.strftime('%Y-%m-%d')
-    print(todays_date_iso_format)
-
+    todays_date_iso_format = todays_date.strftime('%Y-%m-%d')
     week_number = find_week_number(list_of_weeks, todays_date)
 
     gui.create_lables(root, todays_date_iso_format, week_number)
 
-    gui.create_check_boxes(root)
+    # If the year has started, grab the current week's row from the list
+    if isinstance(week_number, int):
+        current_week_row = list_of_weeks[week_number - 1]
+        start_of_week = current_week_row[0]
+        social_val = current_week_row[1]
+        research_val = current_week_row[2]
 
-    # Execute Tkinter
+        def handle_checkbox_toggle(column_name, new_value):
+            database_functions.update_resolution(
+                cursor, connection, start_of_week, column_name, new_value
+            )
+            print(f"Updated {start_of_week}: {column_name} -> {new_value}")
+
+        # Keep a reference to the returned IntVars
+        checkbox_vars = gui.create_check_boxes(
+            root, social_val, research_val, handle_checkbox_toggle
+        )
+
     root.mainloop()
 
 def find_week_number(list_of_weeks, todays_date):
@@ -46,10 +56,11 @@ def find_week_number(list_of_weeks, todays_date):
 
         if todays_date >= week_start_date:
             week_number_count += 1
-        elif (week_number_count != 0):
+        elif week_number_count != 0:
             return week_number_count
         else:
             return "Not started yet"
+    return week_number_count # Handles the final week of the year
 
 if __name__ == '__main__':
     main()

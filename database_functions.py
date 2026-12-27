@@ -47,3 +47,12 @@ def return_list_of_rows(cursor, connection):
     cursor.execute("SELECT * FROM resolutions")
     connection.commit()
     return cursor.fetchall()
+
+def update_resolution(cursor, connection, start_of_week, column_name, value):
+    # Safety check so only valid columns can be updated
+    if column_name not in ("social_res", "research_res"):
+        raise ValueError("Invalid column name")
+
+    query = f"UPDATE resolutions SET {column_name} = ? WHERE start_of_week = ?"
+    cursor.execute(query, (value, start_of_week))
+    connection.commit()
