@@ -11,7 +11,7 @@ def main():
     if connection is None or cursor is None:
         return
 
-    list_of_weeks = database_functions.return_list_of_rows(cursor, connection)
+    list_of_weeks = database_functions.return_list_of_resolutions(cursor, connection)
     todays_date = datetime(2027, 1, 4)
 
     # Pass cursor and connection into create_gui

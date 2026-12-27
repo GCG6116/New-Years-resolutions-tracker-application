@@ -19,6 +19,13 @@ def create_table(cursor, connection):
         research_res INTEGER NOT NULL
     )
 """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS books (
+        Title STRING PRIMARY KEY,
+        start_date DATE NOT NULL,
+        end_date DATE NOT NULL
+    )
+""")
     connection.commit()
 
 def fill_table(cursor, connection):
@@ -39,11 +46,12 @@ def setup_resolutions_table(cursor, connection):
     create_table(cursor, connection)
     fill_table(cursor, connection)
 
-def delete_resolutions_table(cursor, connection):
+def delete_tables(cursor, connection):
     cursor.execute("DROP TABLE IF EXISTS resolutions")
+    cursor.execute("DROP TABLE IF EXISTS books")
     connection.commit()
 
-def return_list_of_rows(cursor, connection):
+def return_list_of_resolutions(cursor, connection):
     cursor.execute("SELECT * FROM resolutions")
     connection.commit()
     return cursor.fetchall()
