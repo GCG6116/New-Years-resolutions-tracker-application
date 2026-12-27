@@ -1,38 +1,28 @@
 import sqlite3
 import datetime
-import GUI_creation
 
-def main():
-
-    # setup for sqlite3 in python
-    connection = None
-    cursor = None
-    DATABASE_NAME = "resolutions.db"
-
-    try:
-        
-        connection = sqlite3.connect(DATABASE_NAME)
-        print("Database connected successfully")
-
-        cursor = connection.cursor()
-        # for testing creation
-        #delete_resolutions_table(cursor, connection)
-        #setup_resolutions_table(cursor, connection)
-
-
-    except sqlite3.Error as error:
-        print("Database error:", error)
-
-    finally:
-
-        if cursor is not None:
-            cursor.close()
-
-
-        if connection is not None:
-            connection.close()
-            print("Database connection closed")
-
+def database_setup(connection, cursor, NAME):
+    
+        try:
+            
+            connection = sqlite3.connect(NAME)
+            print("Database connected successfully")
+    
+            cursor = connection.cursor()
+    
+    
+        except sqlite3.Error as error:
+            print("Database error:", error)
+    
+        finally:
+    
+            if cursor is not None:
+                cursor.close()
+    
+    
+            if connection is not None:
+                connection.close()
+                print("Database connection closed")
 
 def create_table(cursor, connection):
     cursor.execute("""
@@ -65,7 +55,3 @@ def setup_resolutions_table(cursor, connection):
 def delete_resolutions_table(cursor, connection):
     cursor.execute("DROP TABLE IF EXISTS resolutions")
     connection.commit()
-
-
-if __name__ == '__main__':
-    main()

@@ -1,8 +1,6 @@
 import tkinter as tk
 
-def create_gui():
-    # create root window
-    root = tk.Tk()
+def create_gui(root):
 
     create_window(root)
 
