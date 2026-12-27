@@ -1,7 +1,7 @@
 import tkinter as tk
 from datetime import datetime
 import database_functions
-import  GUI_creation as gui
+import  gui
 
 def main():
     DATABASE_NAME = "resolutions.db"
@@ -34,6 +34,8 @@ def create_gui(root, todays_date, list_of_weeks):
 
     gui.create_lables(root, todays_date_iso_format, week_number)
 
+    gui.create_check_boxes(root)
+
     # Execute Tkinter
     root.mainloop()
 
@@ -48,11 +50,6 @@ def find_week_number(list_of_weeks, todays_date):
             return week_number_count
         else:
             return "Not started yet"
-
-
-
-
-
 
 if __name__ == '__main__':
     main()
