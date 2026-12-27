@@ -1,6 +1,6 @@
 import tkinter as tk
 
-def create_window(root):
+def create_resolution_window(root):
     # root window title and dimension
     root.title("Resolution Tracker")
     # Set geometry (widthxheight)
@@ -37,20 +37,6 @@ def create_check_boxes(root, social_initial, research_initial, on_toggle):
     # Return the vars so Python doesn't garbage collect them while mainloop runs
     return social_var, research_var
 
-def creates_tkinter_widgets(root):
-    # an example from website
-    # adding a label to the root window
-    lbl = tk.Label(root, text = "Are you a Geek?")
-    lbl.grid()
-
-    # function to display text when
-    # button is clicked
-    def clicked():
-        lbl.configure(text = "I just got clicked")
-
-    # button widget with red color text
-    # inside
-    btn = tk.Button(root, text = "Click me" , fg = "red", command=clicked)
-    # set Button grid
-    btn.grid()
-
+def create_resolution_window_buttons(root, on_press):
+    books_btn = tk.Button(root, text = "open books page")
+    books_btn.grid(column=0, row=3, sticky="W", command=lambda: on_press())

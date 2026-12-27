@@ -29,7 +29,7 @@ def create_table(cursor, connection):
     CREATE TABLE IF NOT EXISTS books (
         Title STRING PRIMARY KEY,
         start_date DATE NOT NULL,
-        end_date DATE NOT NULL
+        end_date DATE 
     )
 """)
     connection.commit()
@@ -57,7 +57,7 @@ def delete_tables(cursor, connection):
     cursor.execute("DROP TABLE IF EXISTS books")
     connection.commit()
 
-def return_list_of_resolutions(cursor, connection):
+def return_resolutions_list(cursor, connection):
     cursor.execute("SELECT * FROM resolutions")
     connection.commit()
     return cursor.fetchall()
@@ -70,3 +70,8 @@ def update_resolution(cursor, connection, start_of_week, column_name, value):
     query = f"UPDATE resolutions SET {column_name} = ? WHERE start_of_week = ?"
     cursor.execute(query, (value, start_of_week))
     connection.commit()
+
+def return_books_list(cursor, connection):
+    cursor.execute("SELECT * FROM books")
+    connection.commit()
+    return cursor.fetchall()
