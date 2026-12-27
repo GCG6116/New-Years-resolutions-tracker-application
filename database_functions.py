@@ -6,7 +6,13 @@ def database_setup(NAME):
         connection = sqlite3.connect(NAME)
         print("Database connected successfully")
         cursor = connection.cursor()
+
+        # when run for the first time
+        # delete_tables(cursor, connection)
+        # setup_resolutions_table(cursor, connection)
+
         return connection, cursor
+
     except sqlite3.Error as error:
         print("Database error:", error)
         return None, None
